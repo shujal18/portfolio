@@ -1,40 +1,12 @@
-# Shujal Portfolio
+# Website — original, with managed frames
 
-A self-contained, dependency-free portfolio with a **scroll-driven portrait made from 1,200 real WebP frames** (`frame0001.webp` → `frame1200.webp`).
+This is the original **CYBERFICTION** website. The markup (`index.html`), styling (`style.css`), GSAP/Locomotive scroll animation, and all page text are unchanged.
 
-Open **`index.html`** in a browser. No build step, no internet connection, and no npm install are required.
+The **only** code change is in `script.js`: the 1,200-line hard-coded list of frame filenames was replaced with one configurable pattern.
 
----
+## What was changed
 
-## Folder structure
-
-```
-shujal-portfolio/
-│   ├── index.html            ← main portfolio page (open this)
-├── style.css             ← portfolio styles
-├── portfolio.js          ← scroll engine + frame loader + nav/reveal logic
-├── frames/               ← 1,200 WebP frames (frame0001 … frame1200)
-├── viewer.html           ← original frame-by-frame inspector (scan / scrub / play)
-├── viewer.css
-├── viewer.js
-├── sequence-config.js    ← config for viewer.html
-├── manifest.json         ← full provenance manifest (hashes, timeline, dimensions)
-├── README.md             ← this overview (shown on GitHub)
-├── README-sequence.md    ← original package README
-├── README-viewer.md      ← original viewer documentation
-└── source-template/      ← the original CYBERFICTION template, kept for reference
-    ├── index.html
-    ├── script.js
-    └── style.css
-```
-
-> The original template files were previously sitting **inside** the `frames/` folder. They are now preserved in `source-template/` so `frames/` contains images only.
-
----
-
-## The frame-naming fix
-
-The original `source-template/script.js` contained a **1,200-line hardcoded list** of file names:
+Before (`script.js` had 1,200 lines like this):
 
 ```js
 function files(index) {
@@ -46,96 +18,66 @@ function files(index) {
   `;
   return data.trim().split(/\s+/)[index];
 }
+const frameCount = 1200;
 ```
 
-That breaks whenever frames are renamed, renumbered, or added/removed. The new `portfolio.js` builds each path from **one config object**:
+Now:
 
 ```js
-const SEQUENCE = {
-  frameCount: 1200,                 // how many frames
-  startFrame: 1,                    // first number on disk
-  pad: 4,                           // frame0001 → 4 digits
-  pattern: 'frames/frame{index}.webp',
-  durationSeconds: 10,
-  fps: 120,
-  scrollScreens: 6.4
-};
-```
-
-`frameURL(index)` replaces `{index}` with the zero-padded number. So:
-
-| Item | Old template | This portfolio |
-| --- | --- | --- |
-| Frame list | 1,200 lines hardcoded | 1 line pattern |
-| Rename frames | rewrite whole file | change `pattern` |
-| Change frame count | rewrite whole file | change `frameCount` |
-| Missing frames | silent blank | loader error names the file |
-| Memory | all 1,200 images loaded at once | bounded cache + prefetch window |
-
-### If your frame names change again
-
-Only edit the config at the top of `portfolio.js`:
-
-```js
-// Example: frames/portrait_0001.webp … portrait_0090.webp
-const SEQUENCE = {
-  frameCount: 90,
-  startFrame: 1,
+const FRAME_SEQUENCE = {
+  count: 1200,
+  start: 1,
   pad: 4,
-  pattern: 'frames/portrait_{index}.webp',
-  ...
+  pattern: 'frames/frame{index}.webp'
+};
+
+function frameURL(index) {
+  const name = String(index + FRAME_SEQUENCE.start).padStart(FRAME_SEQUENCE.pad, '0');
+  return FRAME_SEQUENCE.pattern.replace('{index}', name);
+}
+function files(index) { return frameURL(index); }
+const frameCount = FRAME_SEQUENCE.count;
+```
+
+Everything else in `script.js` (locomotive scroll, GSAP timeline, canvas rendering, pinned sections) is identical to the original.
+
+## Frames
+
+- Location: `frames/`
+- Names: `frame0001.webp` … `frame1200.webp` (1,200 verified files)
+- The script now points to `frames/frame{index}.webp` because it runs from the site root. Previously it ran from inside `frames/` and used `./frame{index}.webp`.
+
+### If the frame names change again
+
+Edit only `FRAME_SEQUENCE` at the top of `script.js`:
+
+```js
+const FRAME_SEQUENCE = {
+  count: 1200,        // how many frames exist
+  start: 1,           // first number on disk
+  pad: 4,             // 0001 = 4 digits
+  pattern: 'frames/frame{index}.webp'   // path + name template
 };
 ```
 
-For `viewer.html`, update `framePattern` in `sequence-config.js` the same way
-(for example `"frames/portrait_{index:04}.webp"`).
+Examples:
 
----
+| Files on disk | Config |
+| --- | --- |
+| `frames/frame0001.webp` … `frame1200.webp` | current |
+| `frames/portrait_0001.webp` … `portrait_0120.webp` | `count: 120, pattern: 'frames/portrait_{index}.webp'` |
+| `frames/shot1.webp` … `frames/shot300.webp` | `count: 300, start: 1, pad: 1, pattern: 'frames/shot{index}.webp'` |
 
-## How the scroll sequence works
+## Other files kept from the original package
 
-- The hero section is `640vh` tall; a sticky viewport stays on screen while you scroll.
-- Scroll progress is converted into a frame index across all 1,200 frames.
-- Easing uses elapsed time (`requestAnimationFrame`), so it is smooth and frame-rate independent. `prefers-reduced-motion` disables easing.
-- Frames are decoded with a **bounded LRU cache** and a **prefetch window** (18 ahead, 6 behind, 4 concurrent decodes). Obsolete results are discarded so fast scrolling doesn't flood the browser.
-- `ImageBitmap` is used when available and released on eviction; otherwise it falls back to `<img>`.
-- The loader hides as soon as frame 0001 is drawn. If that frame cannot be read, it tells you the exact path to check.
-- The HUD shows the current frame number and scroll progress.
+`viewer.html` / `viewer.js` / `viewer.css` / `sequence-config.js` — the frame inspector.  
+`manifest.json`, `README-sequence.md`, `README-viewer.md` — package docs and provenance.  
+`source-template/` — untouched copy of the original three website files.
 
----
-
-## Customise the portfolio
-
-Everything is plain HTML/CSS/JS:
-
-- **Text, projects, links** → edit `index.html`.
-  - Replace the four placeholder project cards in the `#work` section.
-  - Update `hello@shujal.dev` and the social URLs in `#contact`.
-- **Colours, spacing, type** → the variables at the top of `style.css` (`--bg`, `--ink`, `--accent`, `--pad`, …).
-- **Frame sequence speed** → `scrollScreens` in `portfolio.js` (higher = slower scrub) and `SEQUENCE.durationSeconds` / `fps` (metadata used by `viewer.html`).
-- **Starting frame / reverse direction** → change `startFrame`, or invert the scroll mapping in `tick()`.
-
----
-
-## Run it
-
-Double-click `index.html` — `file://` works because every asset is local.
-
-If your browser restricts local files, serve the folder:
+## Run locally
 
 ```sh
-cd shujal-portfolio
 python3 -m http.server 8080
-# open http://localhost:8080/
 ```
 
-`viewer.html` is the original inspector: scroll, drag the frame slider, step with arrow keys, or press Play. It also works from `file://`.
-
----
-
-## Notes
-
-- 1,200 frames at 1280×721 with alpha, ~88 MB total.
-- 120 fps is the **asset sampling rate**, not a guarantee of 120 visible updates per second — that depends on your display and device.
-- The portrait sequence is a real image sequence. Nothing is generated or interpolated while you scroll.
-- `source-template/` uses CDN links and is kept only as reference; the main portfolio does not use it.
+Open `http://localhost:8080/`. The site loads GSAP and Locomotive Scroll from CDNs, so an internet connection is needed (the original behaviour).

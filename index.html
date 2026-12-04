@@ -1,210 +1,78 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#ece9e0">
-  <meta name="description" content="Shujal — creative developer and motion designer. A scroll-driven portrait built from a 1,200-frame sequence.">
-  <title>Shujal — Creative Developer &amp; Motion Designer</title>
-  <link rel="preload" as="image" href="frames/frame0001.webp">
-  <link rel="stylesheet" href="style.css">
-  <noscript><style>.loader { display: none !important; }</style></noscript>
-  <script src="portfolio.js" defer></script>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.css">
 </head>
 <body>
-  <a class="skip-link" href="#about">Skip to content</a>
-
-  <header class="nav" id="nav">
-    <a class="brand" href="#top" aria-label="Shujal, back to top">SHUJAL<span>®</span></a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a class="nav-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
-    <button class="menu-btn" id="menuBtn" type="button" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu">
-      <span></span><span></span>
-    </button>
-  </header>
-
-  <div class="mobile-menu" id="mobileMenu" hidden>
-    <a href="#work">Work</a>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
-  </div>
-
-  <main id="top">
-    <!-- Scroll-driven portrait sequence -->
-    <section class="hero" id="hero">
-      <div class="hero-sticky">
-        <div class="hero-grid" aria-hidden="true"></div>
-        <div class="hero-bg" aria-hidden="true">SHUJAL</div>
-        <canvas id="sequence" aria-hidden="true"></canvas>
-        <div class="hero-shade" aria-hidden="true"></div>
-
-        <div class="hero-top">
-          <p class="eyebrow">Creative developer <span aria-hidden="true">·</span> Motion <span aria-hidden="true">·</span> 120 fps</p>
-          <div class="hero-hud" aria-hidden="true">
-            <span class="hud-label">Sequence</span>
-            <span class="hud-value" id="frameReadout">0001 / 1200</span>
-            <div class="hud-track"><span id="hudBar"></span></div>
-          </div>
-        </div>
-
-        <div class="hero-bottom">
-          <h1 class="sr-only">Shujal — creative developer and motion designer</h1>
-          <p class="hero-lede">I design and build moments that move — portraits, interfaces, and stories told one frame at a time.</p>
-          <div class="hero-actions">
-            <a class="btn primary" href="#work">View selected work</a>
-            <a class="btn ghost" href="#about">About me</a>
-          </div>
-        </div>
-
-        <div class="scroll-cue" aria-hidden="true">
-          <span>Scroll to explore</span>
-          <span class="cue-line"></span>
-        </div>
-
-        <div class="loader" id="loader" role="status" aria-live="polite">
-          <div class="loader-card">
-            <span class="loader-kicker">Preparing portrait</span>
-            <h2 class="loader-title">Loading the sequence</h2>
-            <div class="loader-track"><span id="loaderBar"></span></div>
-            <span class="loader-note" id="loaderNote">Reading frame 0001…</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Design</span><span class="dot">•</span><span>Motion</span><span class="dot">•</span><span>Code</span><span class="dot">•</span><span>Direction</span><span class="dot">•</span>
-        <span>Design</span><span class="dot">•</span><span>Motion</span><span class="dot">•</span><span>Code</span><span class="dot">•</span><span>Direction</span><span class="dot">•</span>
-        <span>Design</span><span class="dot">•</span><span>Motion</span><span class="dot">•</span><span>Code</span><span class="dot">•</span><span>Direction</span><span class="dot">•</span>
-      </div>
+    <div id="nav">
+        <h3><b>CYBER</b>FICTION*</h3>
+        <button>APRIL,2023</button>
     </div>
+    <div id="main">
+        <div id="page">
+            <div id="loop">
+                <h1><b>CYBER</b>FICTION IS THE <b><i>REAL</i></b> <span>STORY</span> IN THE <span><i>METAVERSE.</i></span></h1>
+                <h1><b>CYBER</b>FICTION IS THE <b><i>REAL</i></b> <span>STORY</span> IN THE <span><i>METAVERSE.</i></span></h1>
+                <h1><b>CYBER</b>FICTION IS THE <b><i>REAL</i></b> <span>STORY</span> IN THE <span><i>METAVERSE.</i></span></h1>
+            </div>
+            <h3>CYBERFICTION AIMS TO BE A DECENTRALIZED COMMUNITY THAT CAN <br> CREATE NEW VALUES AND PROFITS THROUGH PLAY IN THE VIRTUAL <br> WORLD.</h3>
+            <h4>...SCROLL TO READ</h4>
+            <canvas></canvas>
+        </div>
+        <div id="page1">
+            <div id="right-text">
+                <h3>CYBERFICTION / KEY WORD</h3>
+                <h1>HAVE FUN
+                    <br>
+                    LET'S PLAY
+                    <br>
+                    JUST BE TOGETHER</h1>
+            </div>
+            <div id="left-text">
+                <h1>MAKE A STORY
+                    <br>
+                    TAKE A CHANCE
+                    <br>
+                    BUILD AND OWNED</h1>
+                    <h3>..AND MAINTAIN GOOD HUMANITY</h3>
+            </div>
+        </div>
+        <div id="page2">
+            <div id="text1">
+                <h3>CYBERFICTION / HAVE FUN</h3>
+                <h1>LET'S
+                    <br>
+                    HAVE FUN
+                    <br>
+                    TOGETHER</h1>
+            </div>
+            <div id="text2">
+                <p>LET'S HAVE A BLAST! LET'S JUST THROW AWAY AGE, GENDER, REGION, <br> STATUS, ETC., DON'T COMPETE, DON'T FIGHT, COOPERATE AND SHARE <br> WITH EACH OTHER AND ENJOY IT TOGETHER! SO THAT YOU CAN STAND <br> THERE IN THE NOT-TOO-DISTANT FUTURE AND DREAM OF ANOTHER NEW <br> FUTURE</p>
+            </div>
+        </div>
+        <div id="page3">
+            <div id="text3">
+                <h3>CYBERFICTION / PLAYGROUND</h3>
+                <h1>
 
-    <!-- About -->
-    <section class="section about" id="about">
-      <div class="section-inner">
-        <div class="section-head">
-          <p class="eyebrow" data-reveal>01 — About</p>
-          <h2 class="section-title" data-reveal>Frames are just<br>the beginning.</h2>
+CYBERFIELD
+<br>
+IS OUR
+<br>
+PLAYGROUND
+                </h1>
+               
+            </div>
         </div>
-        <div class="about-grid">
-          <div class="about-copy">
-            <p class="lead" data-reveal>I'm Shujal — a creative developer and motion designer turning still ideas into experiences that feel alive.</p>
-            <p data-reveal>My work sits between design and engineering: interfaces that respond, portraits that breathe, and stories built from thousands of small moments. This page is one of them — a 10-second character performance expanded into 1,200 individual frames and driven entirely by your scroll.</p>
-            <p data-reveal>Every frame is real. Nothing is generated as you read. The sequence you just moved through was hand-timed, interpolated, and packaged to run locally in the browser.</p>
-            <a class="text-link" href="#contact" data-reveal>Start a project <span aria-hidden="true">→</span></a>
-          </div>
-          <dl class="stats" data-reveal>
-            <div class="stat"><dt>Frames</dt><dd>1,200</dd></div>
-            <div class="stat"><dt>Samples / sec</dt><dd>120</dd></div>
-            <div class="stat"><dt>Source anchors</dt><dd>300</dd></div>
-            <div class="stat"><dt>Run time</dt><dd>10s</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <!-- Work -->
-    <section class="section work" id="work">
-      <div class="section-inner">
-        <div class="section-head">
-          <p class="eyebrow" data-reveal>02 — Selected work</p>
-          <h2 class="section-title" data-reveal>A few things<br>worth moving.</h2>
-        </div>
-        <div class="work-grid">
-          <article class="project" data-reveal>
-            <a class="project-link" href="#contact">
-              <div class="project-visual visual-a"><span>01</span></div>
-              <div class="project-meta">
-                <h3>Aurora</h3>
-                <p>Brand system &amp; launch film</p>
-                <span class="tags">Motion · Art direction</span>
-              </div>
-            </a>
-          </article>
-          <article class="project" data-reveal>
-            <a class="project-link" href="#contact">
-              <div class="project-visual visual-b"><span>02</span></div>
-              <div class="project-meta">
-                <h3>Pulse</h3>
-                <p>Product interface &amp; micro-motion</p>
-                <span class="tags">UI · Interaction</span>
-              </div>
-            </a>
-          </article>
-          <article class="project" data-reveal>
-            <a class="project-link" href="#contact">
-              <div class="project-visual visual-c"><span>03</span></div>
-              <div class="project-meta">
-                <h3>Afterimage</h3>
-                <p>Scroll-driven portrait study</p>
-                <span class="tags">Canvas · Storytelling</span>
-              </div>
-            </a>
-          </article>
-          <article class="project" data-reveal>
-            <a class="project-link" href="#contact">
-              <div class="project-visual visual-d"><span>04</span></div>
-              <div class="project-meta">
-                <h3>Field Notes</h3>
-                <p>Editorial site &amp; type system</p>
-                <span class="tags">Web · Design system</span>
-              </div>
-            </a>
-          </article>
-        </div>
-        <p class="work-note" data-reveal>Placeholder projects — swap in your real case studies in <code>index.html</code>.</p>
-      </div>
-    </section>
-
-    <!-- Skills -->
-    <section class="section skills" id="skills">
-      <div class="section-inner">
-        <div class="section-head">
-          <p class="eyebrow" data-reveal>03 — Capabilities</p>
-          <h2 class="section-title" data-reveal>What I bring<br>to the frame.</h2>
-        </div>
-        <div class="skills-grid">
-          <div class="skill" data-reveal><span class="skill-no">01</span><h3>Creative development</h3><p>Production front-end with canvas, GSAP, and WebGL where it counts. Fast, accessible, and resilient.</p></div>
-          <div class="skill" data-reveal><span class="skill-no">02</span><h3>Motion &amp; animation</h3><p>Scroll choreography, frame sequences, easing, and timing that make an interface feel intentional.</p></div>
-          <div class="skill" data-reveal><span class="skill-no">03</span><h3>Interaction design</h3><p>Prototyping behaviour, not just screens. Flows, feedback, and detail that reward curiosity.</p></div>
-          <div class="skill" data-reveal><span class="skill-no">04</span><h3>Art direction</h3><p>Type, colour, composition, and a point of view — carried from first sketch to final build.</p></div>
-          <div class="skill" data-reveal><span class="skill-no">05</span><h3>Performance</h3><p>Bounded caches, prefetch windows, and degrades gracefully on slow devices and reduced motion.</p></div>
-          <div class="skill" data-reveal><span class="skill-no">06</span><h3>Delivery</h3><p>Static, dependency-light builds you can drop on any host — no build step required to view.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="section contact" id="contact">
-      <div class="section-inner">
-        <p class="eyebrow" data-reveal>04 — Contact</p>
-        <h2 class="contact-title" data-reveal>Let's make<br>something move.</h2>
-        <a class="contact-mail" href="mailto:hello@shujal.dev" data-reveal>hello@shujal.dev <span aria-hidden="true">↗</span></a>
-        <div class="contact-links" data-reveal>
-          <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href="viewer.html">Open the frame viewer</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="footer-inner">
-      <span class="brand">SHUJAL<span>®</span></span>
-      <p>Built with 1,200 real frames. No video, no fake motion.</p>
-      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
-    <p class="footer-fine">© <span id="year">2026</span> Shujal. Replace the placeholder copy, projects, and links with your own.</p>
-  </footer>
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/gsap.min.js" integrity="sha512-cOH8ndwGgPo+K7pTvMrqYbmI8u8k6Sho3js0gOqVWTmQMlLIi6TbqGWRTpf1ga8ci9H3iPsvDLr4X7xwhC/+DQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/ScrollTrigger.min.js" integrity="sha512-AMl4wfwAmDM1lsQvVBBRHYENn1FR8cfOTpt8QVbb/P55mYOdahHD4LmHM1W55pNe3j/3od8ELzPf/8eNkkjISQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="script.js"></script>
 </body>
 </html>
