@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="A local, scroll-driven portrait image sequence viewer.">
+  <title>Shujal in motion — Scroll portrait</title>
+  <link rel="stylesheet" href="viewer.css">
+  <style>
+    .portfolio-back { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid #47514c; border-radius: 9px; background: #303936; color: #eeede7; font-size: 12px; text-decoration: none; }
+    .portfolio-back:hover { background: #424e47; border-color: #68786a; }
+    .portfolio-back:focus-visible { outline: 3px solid #c0d4b8; outline-offset: 4px; }
+  </style>
+  <script src="sequence-config.js" defer></script>
+  <script src="viewer.js" defer></script>
+</head>
+<body>
+  <main>
+    <section id="story" class="story" aria-label="Scroll-driven portrait sequence">
+      <div class="sticky">
+        <header class="masthead">
+          <div>
+            <p class="eyebrow">Scroll portrait</p>
+            <h1 id="title">Shujal in motion</h1>
+          </div>
+          <div class="sequence-meta">
+            <span id="sequence-info" class="badge">Reading sequence configuration</span>
+            <span class="scroll-hint">Scroll to explore <span aria-hidden="true">↓</span></span>
+          </div>
+        </header>
+
+        <div id="stage" class="stage" data-background="light" data-state="initializing">
+          <canvas id="portrait" aria-label="Portrait sequence. Use the frame slider to inspect individual frames."></canvas>
+          <div class="stage-label"><span class="dot" aria-hidden="true"></span><span id="mode-label">Preparing</span></div>
+          <div id="loading" class="loading" hidden>Loading frame <span id="loading-frame">0001</span></div>
+          <div id="notice" class="notice" role="status" aria-live="polite">
+            <div class="notice-card">
+              <p id="notice-kicker" class="eyebrow">Sequence viewer</p>
+              <h2 id="notice-title">Preparing the viewer</h2>
+              <p id="notice-message">Reading the local configuration.</p>
+              <button id="retry" class="secondary" type="button" hidden>Retry frame</button>
+            </div>
+          </div>
+          <div class="scroll-progress" aria-hidden="true"><span id="progress-bar"></span></div>
+        </div>
+
+        <div class="control-panel">
+          <div class="timeline-row">
+            <label for="scrub">Frame</label>
+            <input id="scrub" type="range" min="1" max="1" step="1" value="1" disabled aria-describedby="frame-readout">
+            <output id="frame-readout" for="scrub">— / —</output>
+          </div>
+          <div class="toolbar">
+            <div class="transport" role="group" aria-label="Playback controls">
+              <button id="reset" type="button" class="secondary" disabled>Reset</button>
+              <button id="previous" type="button" class="icon-button" title="Previous frame" aria-label="Previous frame" disabled>‹</button>
+              <button id="play" type="button" class="primary" aria-pressed="false" disabled>Play</button>
+              <button id="next" type="button" class="icon-button" title="Next frame" aria-label="Next frame" disabled>›</button>
+            </div>
+            <div class="appearance">
+              <label for="background">Background</label>
+              <select id="background">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="checker">Checker</option>
+              </select>
+            </div>
+            <output id="time" class="time">0.00 / — s</output>
+          </div>
+          <div class="status-row">
+            <span id="status" aria-live="polite">Waiting for configuration</span>
+            <span id="dimensions">Original image proportions</span>
+          </div>
+        </div>
+
+        <div class="viewer-note">
+          <p id="refresh-note">Canvas updates follow your display refresh rate and image decoding speed.</p>
+          <span class="keyboard-hint"><kbd>Space</kbd> play / pause <span aria-hidden="true">·</span> <kbd>←</kbd><kbd>→</kbd> step</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <div>
+        <p class="eyebrow">End of sequence</p>
+        <h2>Scroll back to explore again.</h2>
+        <p id="provenance">This viewer displays local image assets. It does not create or interpolate frames.</p>
+      </div>
+      <button id="back-to-start" type="button" class="secondary">Back to start ↑</button>
+      <a class="portfolio-back" href="index.html">← Back to portfolio</a>
+      <p class="footer-detail">Extract the complete folder before opening this page. Keep the viewer files and their frame folders together. No internet connection is needed.</p>
+    </footer>
+  </main>
+  <noscript><p class="noscript">JavaScript is required for the scroll viewer. You can still open the individual image files in the frame folder.</p></noscript>
+</body>
+</html>
